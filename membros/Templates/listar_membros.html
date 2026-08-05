@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Membros</title>
+</head>
+<body>
+    <h1>Membros</h1>
+    <a href="{% url 'criar_membro' %}">Adicionar Novo Membro</a>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Sobrenome</th>
+            <th>Telefone</th>
+            <th>Data de Ingresso</th>
+            <th>Ações</th>
+        </tr>
+        {% for membro in membros %}
+        <tr>
+            <td>{{ membro.id }}</td>
+            <td>{{ membro.nome_completo }}</td>
+            <td>{{ membro.email }}</td>
+            <td>{{ membro.telefone }}</td>
+            <td>{{ membro.data_cadastro }}</td>
+            <td>{{ membro.situacao }}</td>
+            <td>
+                <a href="{% url 'atualizar_membro' membro.id %}">Editar</a>
+                <a href="{% url 'deletar_membro' membro.id %}" onclick="return confirm('Tem certeza?')">Deletar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

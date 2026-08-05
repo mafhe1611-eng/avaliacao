@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Editar Membro</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label for="nome_completo">Nome Completo:</label>
+    <input type="text" id="nome_completo" name="nome_completo" value="{{ membro.nome_completo }}" required>
+    <br>
+
+    <button type="submit">Atualizar</button>
+</form>
+
+<a href="{% url 'lista_membros' %}">Voltar</a>
+
+</body>
+</html>
+
+<ul>
+    {% for membro in membros %}
+        <li>
+             {{ membro.nome_completo }}
+
+            <a href="{% url 'editar_membro' membro.id %}">Editar</a>
+        </li>
+    {% endfor %}
+</ul>
